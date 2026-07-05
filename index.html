@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>40 accesible</title>
+    <meta name="theme-color" content="#006b5f" />
+    <meta name="description" content="Juego 40 accesible con botones, bots y sonidos." />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="setupScreen" class="screen" aria-labelledby="setupTitle">
+        <div class="setup-hero">
+          <p class="beta-label">Version beta</p>
+          <h1 id="setupTitle">40 accesible</h1>
+          <p class="intro">
+            Este es un juego en version beta. Si encuentras algun error, por favor hazlo saber al desarrollador al correo
+            <a href="mailto:wilsoncajamarca4@gmail.com">wilsoncajamarca4@gmail.com</a>.
+          </p>
+          <p class="intro">
+            Gracias por probarlo. Espero que disfrutes este juego, sus sonidos y su forma accesible de jugar.
+          </p>
+        </div>
+
+        <form id="setupForm" class="setup-form">
+          <p class="hint">Ingresa tu nombre. El juego elegira 3 rivales al azar.</p>
+          <label for="playerName">Nombre del jugador humano</label>
+          <input
+            id="playerName"
+            name="playerName"
+            type="text"
+            autocomplete="name"
+            aria-describedby="nameHelp"
+            required
+          />
+          <p id="nameHelp" class="hint">Solo letras y espacios. No se aceptan numeros.</p>
+
+          <fieldset>
+            <legend>Regla de caida y limpia</legend>
+            <label class="radio-row">
+              <input type="radio" name="cleanFallPoints" value="2" checked />
+              Vale 2 puntos
+            </label>
+            <label class="radio-row">
+              <input type="radio" name="cleanFallPoints" value="4" />
+              Vale 4 puntos
+            </label>
+          </fieldset>
+
+          <button type="submit" class="primary">Empezar partida</button>
+        </form>
+
+        <div id="setupMessage" class="message" role="alert" aria-live="assertive"></div>
+      </section>
+
+      <section id="gameScreen" class="screen hidden" aria-labelledby="gameTitle">
+        <section class="score-strip" aria-label="Puntos de la partida">
+          <p id="scoreText" class="score-line"></p>
+        </section>
+
+        <div class="topbar">
+          <h1 id="gameTitle">40 accesible</h1>
+        </div>
+
+        <section class="menu-panel" aria-labelledby="gameMenuTitle">
+          <h2 id="gameMenuTitle">Menu principal</h2>
+          <div class="button-grid">
+            <button id="newGameButton" type="button">Iniciar otra partida</button>
+            <button id="soundButton" type="button">Desactivar audio del juego</button>
+            <button id="historyButton" type="button">Historial del juego</button>
+          </div>
+        </section>
+
+        <div id="liveNotice" class="sr-only" role="status" aria-live="polite"></div>
+
+        <section aria-labelledby="visibleHistoryTitle">
+          <h2 id="visibleHistoryTitle">Historial de juego</h2>
+          <div id="visibleHistoryList" class="visible-history"></div>
+        </section>
+
+        <section class="table-dashboard" aria-labelledby="tableTitle">
+          <h2 id="tableTitle">Cartas en la mesa</h2>
+          <div id="tableCards" class="card-grid"></div>
+        </section>
+
+        <section aria-labelledby="handTitle">
+          <h2 id="handTitle">Cartas para lanzar</h2>
+          <p class="hint">
+            Debes lanzar una carta. No hay boton de pasar ni boton de recoger:
+            el juego revisa la jugada automaticamente.
+          </p>
+          <div id="humanHand" class="card-grid"></div>
+        </section>
+
+        <dialog id="historyDialog">
+          <form method="dialog">
+            <h2>Historial</h2>
+            <div id="historyList" class="visible-history"></div>
+            <button type="submit">Cerrar</button>
+          </form>
+        </dialog>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("service-worker.js");
+        });
+      }
+    </script>
+  </body>
+</html>
